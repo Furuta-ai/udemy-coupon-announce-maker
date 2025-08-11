@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Udemy クーポン告知メーカー</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📢 Udemy クーポン告知メーカー</h1>
+            <p class="subtitle">クーポン告知を簡単・効率的に作成しよう！</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <h2>🎯 基本情報を入力</h2>
+                <form id="couponForm">
+                    <div class="input-group">
+                        <label for="couponCode">クーポンコード <span class="required">*</span></label>
+                        <input type="text" id="couponCode" name="couponCode" required placeholder="例: SAVE50">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="startDateTime">クーポン開始日時 <span class="required">*</span></label>
+                        <input type="datetime-local" id="startDateTime" name="startDateTime" required>
+                        <small class="help-text">5日間有効のクーポンです。終了日時は自動計算されます。</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="courseTitle">講座タイトル（任意）</label>
+                        <input type="text" id="courseTitle" name="courseTitle" placeholder="例: Python完全攻略講座">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="courseLink">講座リンク（任意）</label>
+                        <input type="url" id="courseLink" name="courseLink" placeholder="例: https://www.udemy.com/course/...">
+                    </div>
+
+                    <button type="submit" class="generate-btn">✨ 告知文面を生成する</button>
+                </form>
+            </section>
+
+            <section id="resultsSection" class="results-section" style="display: none;">
+                <h2>📝 生成された告知文面</h2>
+                
+                <div class="sns-patterns">
+                    <div class="pattern-card">
+                        <h3>🐦 X（Twitter）用</h3>
+                        <div class="text-output" id="twitterText"></div>
+                        <button class="copy-btn" onclick="copyToClipboard('twitterText')">📋 コピー</button>
+                    </div>
+
+                    <div class="pattern-card">
+                        <h3>📝 note用</h3>
+                        <div class="text-output" id="noteText"></div>
+                        <button class="copy-btn" onclick="copyToClipboard('noteText')">📋 コピー</button>
+                    </div>
+
+                    <div class="pattern-card">
+                        <h3>📷 Instagram用</h3>
+                        <div class="text-output" id="instagramText"></div>
+                        <button class="copy-btn" onclick="copyToClipboard('instagramText')">📋 コピー</button>
+                    </div>
+                </div>
+
+                <div class="schedule-section">
+                    <h2>📅 告知スケジュールチェックリスト</h2>
+                    <div id="scheduleChecklist" class="checklist"></div>
+                </div>
+
+                <div class="banner-section">
+                    <h2>🎨 告知バナー</h2>
+                    <canvas id="bannerCanvas" width="600" height="600"></canvas>
+                    <div class="banner-controls">
+                        <button id="downloadBanner" class="download-btn">💾 バナーをダウンロード</button>
+                    </div>
+                </div>
+
+                <div class="action-section">
+                    <button onclick="resetForm()" class="reset-btn">🔄 もう一度生成する</button>
+                    <div class="share-buttons">
+                        <button onclick="shareToTwitter()" class="share-btn twitter">🐦 Xでシェア</button>
+                        <button onclick="shareToNote()" class="share-btn note">📝 noteに貼る</button>
+                    </div>
+                    <a href="#" class="other-tools-link">🔗 他の告知ツールを見る</a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2025 Udemy クーポン告知メーカー</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
